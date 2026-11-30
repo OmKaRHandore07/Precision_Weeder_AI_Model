@@ -68,5 +68,10 @@ with gr.Blocks(title="Precision Weeder — YOLOv8 Segmentation Demo") as demo:
         outputs=[output_img, coords_table, packet_box],
     )
 
+import os
+
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860)),
+    )
