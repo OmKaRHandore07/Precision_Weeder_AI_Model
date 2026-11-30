@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['Crop']
+
+roboflow:
+  workspace: omkar-handore
+  project: unified_crop_dataset-z6quc
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/omkar-handore/unified_crop_dataset-z6quc/dataset/2
