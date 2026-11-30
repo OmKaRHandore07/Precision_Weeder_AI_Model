@@ -1,18 +1,20 @@
 # Precision Agricultural Weeder — YOLOv8 Segmentation & Coordinate Pipeline
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face%20Spaces-blue)](PASTE_YOUR_HUGGING_FACE_SPACE_URL_HERE)
+- **GitHub Repository:** [https://github.com/OmKaRHandore07/Precision_Weeder_AI_Model](https://github.com/OmKaRHandore07/Precision_Weeder_AI_Model)
+- **Live Demo (Render):** [https://precision-weeder-ai-model.onrender.com](https://precision-weeder-ai-model.onrender.com)
 
-Instance segmentation pipeline built with **YOLOv8** and **OpenCV** to detect crops in field imagery, compute stable center coordinates (`cx, cy` and `dx_mm, dy_mm`) using minimum enclosing circles, suppress duplicate masks, and generate `<CROP,id,dx_mm,dy_mm>` packets for an ESP32 controller.
+Instance segmentation pipeline using **YOLOv8** and **OpenCV** (`iou=0.3`, `conf=0.45`) to detect crop canopies, extract stable centers via minimum enclosing circles (`cv2.minEnclosingCircle`), suppress duplicate detections (`DUPLICATE_DIST_PX = 65`), and generate millimeter offsets (`dx_mm`, `dy_mm`) and `<CROP,id,dx_mm,dy_mm>` serial packets for an ESP32 controller.
 
-## Dataset
-- **Source / Configuration:** `dataset/data.yaml` and representative samples in `dataset/sample_images/`.
-- **Full Dataset:** *Add your Kaggle / Hugging Face dataset link here if the full dataset is hosted externally.*
+## Project Structure
+- `app.py` — Gradio web demo interface
+- `inference.py` — YOLOv8 segmentation, centroid extraction, offset calculation, and ESP32 packet formatting
+- `models/best.pt` — Trained crop segmentation weights
+- `dataset/data.yaml` & `dataset/sample_images/` — Dataset configuration and sample field images
+- `requirements.txt` & `.gitignore` — Dependencies and Git ignore rules
 
-## Local Setup & Run
+## Run Locally
 ```bash
-git clone [https://github.com/](https://github.com/)<your-github-username>/precision-weeder-jtp.git
-cd precision-weeder-jtp
-python -m venv .venv
-.venv\Scripts\activate
+git clone [https://github.com/OmKaRHandore07/Precision_Weeder_AI_Model.git](https://github.com/OmKaRHandore07/Precision_Weeder_AI_Model.git)
+cd Precision_Weeder_AI_Model
 pip install -r requirements.txt
 python app.py
